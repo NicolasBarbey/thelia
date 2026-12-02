@@ -141,7 +141,8 @@ INSERT INTO `config` (`id`, `name`, `value`, `secured`, `hidden`, `created_at`, 
 (130, 'subscription_retry_interval_days', '2', 0, 0, NOW(), NOW()),
 (131, 'customer_dormant_after_days', '180', 0, 0, NOW(), NOW()),
 (132, 'pdf_preparation_file', 'preparation', 0, 0, NOW(), NOW()),
-(133, 'credit_outstanding_includes_unshipped', '1', 0, 0, NOW(), NOW())
+(133, 'credit_outstanding_includes_unshipped', '1', 0, 0, NOW(), NOW()),
+(136, 'quantity_rule_mode', 'refuse', 0, 0, NOW(), NOW())
 
 ;
 
@@ -2435,6 +2436,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'cs_CZ', NULL, NULL, NULL, NULL),
     (132, 'cs_CZ', NULL, NULL, NULL, NULL),
     (133, 'cs_CZ', NULL, NULL, NULL, NULL),
+    (136, 'cs_CZ', NULL, NULL, NULL, NULL),
     (1, 'de_DE', 'Verfügbaren Lagerbestand prüfen (1) oder ignorieren (0) beim Anzeigen und Änderung der bestellte Menge', NULL, NULL, NULL),
     (2, 'de_DE', 'Name der aktiven Front Office Template', NULL, NULL, NULL),
     (3, 'de_DE', 'Name der aktiven Back Office Template', NULL, NULL, NULL),
@@ -2544,6 +2546,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'de_DE', NULL, NULL, NULL, NULL),
     (132, 'de_DE', NULL, NULL, NULL, NULL),
     (133, 'de_DE', NULL, NULL, NULL, NULL),
+    (136, 'de_DE', NULL, NULL, NULL, NULL),
     (1, 'en_US', 'Check available product stock (1) or ignore it (0) when displaying and changing ordered quantity', NULL, NULL, NULL),
     (2, 'en_US', 'Name of the active front-office template', NULL, NULL, NULL),
     (3, 'en_US', 'Name of the active back-office template', NULL, NULL, NULL),
@@ -2653,6 +2656,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'en_US', 'Days without an order after which a customer is dormant in the customer reports (180 when invalid)', NULL, NULL, NULL),
     (132, 'en_US', 'Name of the picking slip view in the current PDF template (without extension)', NULL, NULL, NULL),
     (133, 'en_US', 'Whether an order not invoiced nor shipped yet counts in the outstanding of a customer (1 = yes, 0 = no)', NULL, NULL, NULL),
+    (136, 'en_US', 'What the shop does with a quantity the rules of a product do not sell: refuse (tell the buyer) or round_up (raise it to the next quantity sold and tell the buyer)', NULL, NULL, NULL),
     (1, 'es_ES', 'Comprobar disponibilidad de stock de producto (1) o ignorar (0) cuando se muestra o cambia cantidad en pedido', NULL, NULL, NULL),
     (2, 'es_ES', 'Nombre de la plantilla activa de recepción', NULL, NULL, NULL),
     (3, 'es_ES', 'Nombe de la plantilla del administrador activo', NULL, NULL, NULL),
@@ -2762,6 +2766,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'es_ES', NULL, NULL, NULL, NULL),
     (132, 'es_ES', NULL, NULL, NULL, NULL),
     (133, 'es_ES', NULL, NULL, NULL, NULL),
+    (136, 'es_ES', NULL, NULL, NULL, NULL),
     (1, 'fr_FR', 'Vérifier la présence de produits en stock (1) ou l\'ignorer (0) lors de l\'affichage et la modification des quantités commandées', NULL, NULL, NULL),
     (2, 'fr_FR', 'Nom du modèle de front-office actif', NULL, NULL, NULL),
     (3, 'fr_FR', 'Nom du modèle de back-office actif', NULL, NULL, NULL),
@@ -2871,6 +2876,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'fr_FR', 'Jours sans commande après lesquels un client est dormant dans les rapports clients (180 si invalide)', NULL, NULL, NULL),
     (132, 'fr_FR', 'Nom de la vue du bon de préparation dans le modèle PDF en cours (sans extension)', NULL, NULL, NULL),
     (133, 'fr_FR', 'Une commande ni facturée ni expédiée compte-t-elle dans l\'encours d\'un client (1 = oui, 0 = non)', NULL, NULL, NULL),
+    (136, 'fr_FR', 'Ce que fait la boutique d\'une quantité que les règles d\'un produit ne vendent pas : refuse (le signaler à l\'acheteur) ou round_up (la porter à la quantité vendue suivante et le signaler)', NULL, NULL, NULL),
     (1, 'it_IT', NULL, NULL, NULL, NULL),
     (2, 'it_IT', NULL, NULL, NULL, NULL),
     (3, 'it_IT', NULL, NULL, NULL, NULL),
@@ -2980,6 +2986,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'it_IT', NULL, NULL, NULL, NULL),
     (132, 'it_IT', NULL, NULL, NULL, NULL),
     (133, 'it_IT', NULL, NULL, NULL, NULL),
+    (136, 'it_IT', NULL, NULL, NULL, NULL),
     (1, 'nl_NL', NULL, NULL, NULL, NULL),
     (2, 'nl_NL', NULL, NULL, NULL, NULL),
     (3, 'nl_NL', NULL, NULL, NULL, NULL),
@@ -3089,6 +3096,7 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (131, 'nl_NL', NULL, NULL, NULL, NULL),
     (132, 'nl_NL', NULL, NULL, NULL, NULL),
     (133, 'nl_NL', NULL, NULL, NULL, NULL),
+    (136, 'nl_NL', NULL, NULL, NULL, NULL),
     (1, 'ru_RU', 'Проверять доступный запас товара (1) или игнорировать его (0) при отображении и изменении количества в заказе', NULL, NULL, NULL),
     (2, 'ru_RU', 'Имя активного шаблона магазина', NULL, NULL, NULL),
     (3, 'ru_RU', 'Имя активного шаблона админки', NULL, NULL, NULL),
@@ -3197,7 +3205,8 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (130, 'ru_RU', 'Дней между двумя списаниями отклонённого платежа подписки (2 при неверном значении)', NULL, NULL, NULL),
     (131, 'ru_RU', NULL, NULL, NULL, NULL),
     (132, 'ru_RU', NULL, NULL, NULL, NULL),
-    (133, 'ru_RU', NULL, NULL, NULL, NULL)
+    (133, 'ru_RU', NULL, NULL, NULL, NULL),
+    (136, 'ru_RU', NULL, NULL, NULL, NULL)
 ;
 
 -- Insert I18n front hooks

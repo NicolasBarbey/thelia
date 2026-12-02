@@ -141,7 +141,8 @@ INSERT INTO `config` (`id`, `name`, `value`, `secured`, `hidden`, `created_at`, 
 (130, 'subscription_retry_interval_days', '2', 0, 0, NOW(), NOW()),
 (131, 'customer_dormant_after_days', '180', 0, 0, NOW(), NOW()),
 (132, 'pdf_preparation_file', 'preparation', 0, 0, NOW(), NOW()),
-(133, 'credit_outstanding_includes_unshipped', '1', 0, 0, NOW(), NOW())
+(133, 'credit_outstanding_includes_unshipped', '1', 0, 0, NOW(), NOW()),
+(136, 'quantity_rule_mode', 'refuse', 0, 0, NOW(), NOW())
 
 ;
 
@@ -2435,7 +2436,8 @@ INSERT INTO `config_i18n` (`id`, `locale`, `title`, `chapo`, `description`, `pos
     (130, '{{ locale }}', {{ intl('Days between two charges of a declined installment of a subscription (2 when invalid)', locale) }}, NULL, NULL, NULL),
     (131, '{{ locale }}', {{ intl('Days without an order after which a customer is dormant in the customer reports (180 when invalid)', locale) }}, NULL, NULL, NULL),
     (132, '{{ locale }}', {{ intl('Name of the picking slip view in the current PDF template (without extension)', locale) }}, NULL, NULL, NULL),
-    (133, '{{ locale }}', {{ intl('Whether an order not invoiced nor shipped yet counts in the outstanding of a customer (1 = yes, 0 = no)', locale) }}, NULL, NULL, NULL){% if not loop.last %},{% endif %}
+    (133, '{{ locale }}', {{ intl('Whether an order not invoiced nor shipped yet counts in the outstanding of a customer (1 = yes, 0 = no)', locale) }}, NULL, NULL, NULL),
+    (136, '{{ locale }}', {{ intl('What the shop does with a quantity the rules of a product do not sell: refuse (tell the buyer) or round_up (raise it to the next quantity sold and tell the buyer)', locale) }}, NULL, NULL, NULL){% if not loop.last %},{% endif %}
 
 {% endfor %}
 ;
